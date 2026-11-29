@@ -36,7 +36,13 @@ else
   CECIL_BIN_URL="https://github.com/Cecilapp/Cecil/releases/download/$CECIL_VERSION"
 fi
 echo "Downloading Cecil ($CECIL_BIN)..."
-curl -sSfLO "$CECIL_BIN_URL/$CECIL_BIN" && curl -sSfLO "$CECIL_BIN_URL/cecil-binaries.sha256" || { echo "Unable to download Cecil"; exit 1; }
+# On release, this site is deployed before the binaries are added to the GitHub release: retry while they are not available yet
+for attempt in {1..10}; do
+  curl -sSfLO "$CECIL_BIN_URL/$CECIL_BIN" && curl -sSfLO "$CECIL_BIN_URL/cecil-binaries.sha256" && break
+  [[ $attempt == 10 ]] && { echo "Unable to download Cecil"; exit 1; }
+  echo "Binaries not available yet, retrying in 30s ($attempt/10)..."
+  sleep 30
+done
 grep " $CECIL_BIN\$" cecil-binaries.sha256 | sha256sum -c - || { echo "Checksum verification failed"; exit 1; }
 chmod +x "$CECIL_BIN"
 "./$CECIL_BIN" --version
