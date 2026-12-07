@@ -6,5 +6,3 @@ github_release:
   pattern: '^https://github\.com/Cecilapp/Cecil/releases/tag/.+$'
   label: GitHub release
   description: URL of the release notes on GitHub, linked at the top of the post.
-typora-root-url: {type: string, format: path, label: Typora root URL}
-typora-copy-images-to: {type: string, format: path, label: Typora images directory}
