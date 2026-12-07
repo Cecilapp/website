@@ -1,0 +1,8 @@
+# Pages of the `hosting` section: "Deploy to" buttons of the starter kits
+title: {type: string, format: text, required: true, label: Title}
+redirect:
+  type: string
+  format: url
+  required: true
+  label: Deploy URL
+  description: URL of the hosting provider deploy page.
