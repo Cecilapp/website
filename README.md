@@ -70,6 +70,12 @@ compiled `.mo` can be regenerated without gettext tools:
 composer run i18n:build
 ```
 
+### Front matter schemas
+
+The front matter of pages is validated against the schemas of [`schemas/`](schemas/) (Cecil 9.35+): one file per section (`news.yml`, `how-to.yml`, `documentation.yml`, `hosting.yml`) or per page (`index.yml`, `download.yml`, `news/index.yml`), plus `_all.yml` for every page. A page with an invalid front matter is skipped by the build, with an `Invalid front matter` error.
+
+Labels and descriptions of the fields (shown by Cecil Desktop) are translated in `translations/schemas.fr.yaml`.
+
 ### Fetch themes, components and starters data
 
 Data are fetched from the GitHub API (requires [jq](https://jqlang.org)):
