@@ -1,0 +1,27 @@
+{
+  "description": "A simple and powerful content-driven static site generator.",
+  "homepage": "https://cecil.app",
+  "license": "EUPL-1.2",
+  "pre_install": "Set-Content -Path \"$dir\\cecil.cmd\" -Value '@php \"%~dp0cecil.phar\" %*' -Encoding Ascii",
+  "bin": "cecil.cmd",
+  "notes": [
+    "Run 'cecil' to get started",
+    "Run 'scoop update cecil' instead of 'cecil self-update' to update"
+  ],
+  "suggest": {
+    "PHP": ["php"]
+  },
+  "url": "https://cecil.app/download/9.36.2/cecil.phar",
+  "version": "9.36.2",
+  "hash": "sha1:f2657b71c9ec272018a3789c5232be63ccfd21a0",
+  "checkver": {
+    "url": "https://cecil.app/VERSION",
+    "regex": "([\\d.]+)"
+  },
+  "autoupdate": {
+    "url": "https://cecil.app/download/$version/cecil.phar",
+    "hash": {
+      "url": "$url.sha1"
+    }
+  }
+}

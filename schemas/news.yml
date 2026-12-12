@@ -1,0 +1,8 @@
+# Posts of the `news` section
+title: {type: string, format: text, required: true, label: Title}
+github_release:
+  type: string
+  format: url
+  pattern: '^https://github\.com/Cecilapp/Cecil/releases/tag/.+$'
+  label: GitHub release
+  description: URL of the release notes on GitHub, linked at the top of the post.
