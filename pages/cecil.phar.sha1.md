@@ -1,6 +1,6 @@
 ---
-redirect: download/9.38.0/cecil.phar.sha1
+redirect: download/9.38.1/cecil.phar.sha1
 slug: cecil
 output: sha1
-date: 2026-12-12
+date: 2026-12-14
 ---
