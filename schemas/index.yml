@@ -1,0 +1,74 @@
+# Homepage (`index.md`): blocks rendered by `layouts/home.html.twig`
+pagesfrom:
+  type: string
+  label: Pages from
+  description: Section whose pages are listed on the homepage.
+serviceworker:
+  type: map
+  label: Service worker
+  fields:
+    precache: {type: bool, label: Precache}
+blocks:
+  type: map
+  label: Blocks
+  fields:
+    features:
+      type: list
+      label: Features
+      items:
+        type: map
+        fields:
+          title: {type: string, format: text, required: true, label: Title}
+          description: {type: string, format: markdown, required: true, label: Description}
+          icon: {type: string, required: true, label: Icon, description: Name of an Octicons icon.}
+          visible: {type: bool, default: true, label: Visible}
+    desktop:
+      type: map
+      label: Cecil Desktop
+      fields:
+        hero: {type: string, format: text, label: Hero link}
+        badge: {type: string, format: text, label: Badge}
+        title: {type: string, format: text, required: true, label: Title}
+        description: {type: string, format: markdown, required: true, label: Description}
+        points: {type: list, items: string, label: Points}
+        beta: {type: string, format: text, label: Beta notice}
+        download:
+          type: map
+          label: Download button
+          fields:
+            label: {type: string, required: true, label: Label}
+            url: {type: string, format: url, required: true, label: URL}
+        learn_more:
+          type: map
+          label: Learn more button
+          fields:
+            label: {type: string, required: true, label: Label}
+            url: {type: string, format: url, required: true, label: URL}
+        image: {type: string, format: path, required: true, label: Image}
+        image_dark: {type: string, format: path, label: Image (dark mode)}
+        alt: {type: string, format: text, required: true, label: Alternative text}
+        visible: {type: bool, default: false, label: Visible}
+    services:
+      type: list
+      label: Services
+      items:
+        type: map
+        fields:
+          id: {type: string, required: true, pattern: '^[a-z0-9-]+$', label: ID}
+          title: {type: string, format: text, required: true, label: Title}
+          description: {type: string, format: markdown, required: true, label: Description}
+          path: {type: string, required: true, label: Link, description: Path of the linked page.}
+          image: {type: string, format: path, required: true, label: Image}
+          shadow: {type: bool, default: false, label: Shadow}
+          visible: {type: bool, default: true, label: Visible}
+    sponsors:
+      type: list
+      label: Sponsors
+      items:
+        type: map
+        fields:
+          title: {type: string, required: true, label: Name}
+          logo: {type: string, format: path, required: true, label: Logo}
+          logo_dark: {type: string, format: path, label: Logo (dark mode)}
+          url: {type: string, format: url, required: true, label: URL}
+          visible: {type: bool, default: true, label: Visible}

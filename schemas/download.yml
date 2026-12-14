@@ -1,0 +1,47 @@
+# Download page (`download.md`): texts rendered by `layouts/download.html.twig`
+downloads:
+  type: map
+  required: true
+  label: Downloads
+  fields:
+    lead: {type: string, format: text, required: true, label: Lead}
+    release: {type: string, required: true, label: Latest release label}
+    releases: {type: string, required: true, label: All releases label}
+    phar:
+      type: map
+      required: true
+      label: PHAR
+      fields:
+        title: {type: string, required: true, label: Title}
+        description: {type: string, format: markdown, required: true, label: Description}
+        file: {type: string, required: true, label: File}
+        checksum: {type: string, required: true, label: Checksum file}
+        checksum_label: {type: string, required: true, label: Checksum label}
+    standalone:
+      type: map
+      required: true
+      label: Standalone binary
+      fields:
+        title: {type: string, required: true, label: Title}
+        description: {type: string, format: text, required: true, label: Description}
+        platforms:
+          type: list
+          min: 1
+          label: Platforms
+          items:
+            type: map
+            fields:
+              name: {type: string, required: true, label: Name}
+              icon: {type: string, required: true, enum: [php, linux, apple, windows], label: Icon}
+              files:
+                type: list
+                min: 1
+                label: Files
+                items:
+                  type: map
+                  fields:
+                    label: {type: string, required: true, label: Label}
+                    file: {type: string, required: true, pattern: '^cecil-.+$', label: File}
+        checksum: {type: string, required: true, label: Checksum file}
+        checksum_label: {type: string, required: true, label: Checksum label}
+        note: {type: string, format: markdown, label: Note}

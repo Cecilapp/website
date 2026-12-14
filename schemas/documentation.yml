@@ -1,0 +1,3 @@
+# Pages of the `documentation` section and of its sub-sections
+title: {type: string, format: text, required: true, label: Title}
+description: {type: string, format: text, required: true, label: Description}

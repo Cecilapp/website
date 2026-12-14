@@ -1,0 +1,5 @@
+# Index of the `news` section
+llms:
+  type: bool
+  label: In llms.txt
+  description: List the section in the `llms.txt` file.

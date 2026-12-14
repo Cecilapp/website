@@ -1,0 +1,15 @@
+# Front matter schema of every page (`*`)
+title:
+  type: string
+  format: text
+  label: Title
+description:
+  type: string
+  format: text
+  label: Description
+  description: Summary of the page, used by the meta tags, the feeds and the search results.
+image:
+  type: string
+  format: path
+  label: Image
+  description: Social image (Open Graph), relative to the assets directory. Generated from the title when empty.

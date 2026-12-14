@@ -1,0 +1,3 @@
+# Pages of the `how-to` section
+title: {type: string, format: text, required: true, label: Title}
+description: {type: string, format: text, required: true, label: Description}
