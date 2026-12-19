@@ -11,9 +11,9 @@
   "suggest": {
     "PHP": ["php"]
   },
-  "url": "https://cecil.app/download/9.38.2/cecil.phar",
-  "version": "9.38.2",
-  "hash": "sha1:7d9c7a3935fff25a97e7b57ee9daf2a06eae3de2",
+  "url": "https://cecil.app/download/9.39.0/cecil.phar",
+  "version": "9.39.0",
+  "hash": "sha1:3624e496b6d5ea2ff7f1948dad1a148115249748",
   "checkver": {
     "url": "https://cecil.app/VERSION",
     "regex": "([\\d.]+)"

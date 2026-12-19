@@ -1,6 +1,6 @@
 ---
-redirect: download/9.38.2/cecil.phar
+redirect: download/9.39.0/cecil.phar
 slug: cecil
 output: phar
-date: 2026-12-14
+date: 2026-12-19
 ---
