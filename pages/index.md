@@ -52,8 +52,10 @@ blocks:
     points:
       - Markdown editor with live preview and front matter form
       - Builds, diagnostics and problems grouped in one window
-      - Publishing to Netlify, Vercel, GitHub Pages and AWS S3
+      - Publishing to Netlify, Vercel, GitHub Pages, AWS S3 or your own server over SFTP
+      - Git built in, to open a site from its repository and sync it
       - Writing mode, to hand a site to people who write its content
+      - AI assistant (Pro), whose proposals are only written once you accept them
     beta: "The app is in beta testing: try it on your sites and send us your feedback."
     download:
       label: Download the beta
@@ -63,6 +65,8 @@ blocks:
       url: https://desktop.cecil.app/
     image: images/cecil-desktop/sites-light.png
     image_dark: images/cecil-desktop/sites-dark.png
+    video: videos/cecil-desktop/demo-light.mp4 # plays over the screenshot, which stays the fallback (loading, reduced motion)
+    video_dark: videos/cecil-desktop/demo-dark.mp4
     alt: Cecil Desktop listing the sites, with the state of their last build and publication
     visible: true
   services:
