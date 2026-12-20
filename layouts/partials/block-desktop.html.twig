@@ -1,4 +1,4 @@
-      {#- Variables: block (page.blocks.desktop: badge, title, description, points, beta, download, learn_more, image, image_dark, alt) -#}
+      {#- Variables: block (page.blocks.desktop: badge, title, description, points, beta, download, learn_more, image, image_dark, video, video_dark, alt) -#}
       {%- import 'macros/octicons.twig' as octicons ~%}
       <div id="desktop" class="px-6 md:px-10 py-16 md:py-24 lg:px-28 text-white bg-darkblue dark:bg-dark">
         <div class="container mx-auto flex flex-col lg:flex-row gap-10 lg:gap-14 xl:gap-20 items-center">
@@ -26,9 +26,49 @@
             </div>
           </div>
           <div class="lg:basis-1/2 animate-on-scroll">
-            <a href="{{ block.learn_more.url }}" title="{{ block.learn_more.label }}">
-              {{- html(asset(block.image), {alt: block.alt, loading: 'lazy', decoding: 'async', class: 'block dark:hidden w-full h-auto rounded-xl shadow-2xl'}) -}}
-              {{- html(asset(block.image_dark|default(block.image)), {alt: block.alt, loading: 'lazy', decoding: 'async', class: 'hidden dark:block w-full h-auto rounded-xl shadow-2xl'}) -}}
+            <a href="{{ block.learn_more.url }}" title="{{ block.learn_more.label }}" class="relative block overflow-hidden rounded-xl shadow-2xl">
+              {{- html(asset(block.image), {alt: block.alt, loading: 'lazy', decoding: 'async', class: 'block dark:hidden w-full h-auto'}) -}}
+              {{- html(asset(block.image_dark|default(block.image)), {alt: block.alt, loading: 'lazy', decoding: 'async', class: 'hidden dark:block w-full h-auto'}) -}}
+              {%- if block.video|default ~%}
+              {#- the demo video plays over the screenshot, which stays visible while it loads and when motion is reduced ~#}
+              {%- for theme in ['light', 'dark'] ~%}
+              {%- set video = theme == 'dark' ? block.video_dark|default(block.video) : block.video ~%}
+              <video class="desktop-demo absolute inset-0 size-full motion-reduce:hidden {{ theme == 'light' ? 'block dark:hidden' : 'hidden dark:block' }}" width="1280" height="800" muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true">
+                <source data-src="{{ asset(video) }}" type="video/mp4">
+              </video>
+              {%- endfor ~%}
+              <script>{% apply minify_js ~%}
+                // Load the demo video once the section is near the viewport, only the one matching the current theme, and not when motion is reduced
+                (function () {
+                  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+                  var visible = false;
+                  function loadDesktopDemo() {
+                    if (!visible) return;
+                    document.querySelectorAll('.desktop-demo').forEach(function (video) {
+                      var source = video.getElementsByTagName('source')[0];
+                      if (getComputedStyle(video).display === 'none') {
+                        video.pause();
+                      } else if (!source.src) {
+                        source.src = source.getAttribute('data-src');
+                        video.load();
+                        video.play().catch(function () {});
+                      } else {
+                        video.play().catch(function () {});
+                      }
+                    });
+                  }
+                  new IntersectionObserver(function (entries, observer) {
+                    if (entries[0].isIntersecting) {
+                      visible = true;
+                      observer.disconnect();
+                      loadDesktopDemo();
+                    }
+                  }, { rootMargin: '200px' }).observe(document.getElementById('desktop'));
+                  // theme switch
+                  new MutationObserver(loadDesktopDemo).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+                })();
+              {% endapply %}</script>
+              {%- endif ~%}
             </a>
           </div>
         </div>
