@@ -46,6 +46,8 @@ blocks:
             url: {type: string, format: url, required: true, label: URL}
         image: {type: string, format: path, required: true, label: Image}
         image_dark: {type: string, format: path, label: Image (dark mode)}
+        video: {type: string, format: path, label: Video, description: Demo video played over the image (MP4).}
+        video_dark: {type: string, format: path, label: Video (dark mode)}
         alt: {type: string, format: text, required: true, label: Alternative text}
         visible: {type: bool, default: false, label: Visible}
     services:
