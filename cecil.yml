@@ -211,7 +211,7 @@ flexsearch:
       split: false
       date: true # show the date of the post in the search results
 
-snow: false
+snow: true
 
 # suggests the translation of the page matching the browser language
 language_banner: true
